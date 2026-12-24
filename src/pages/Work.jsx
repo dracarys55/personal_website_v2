@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { events } from '../data/events.js';
 import FitTitle from '../lib/FitTitle.jsx';
 import Steps from '../lib/Steps.jsx';
-import Viewer, { Picture, useArrowKeys, wrap } from '../lib/Viewer.jsx';
+import Viewer, { Picture, preload, useArrowKeys, wrap } from '../lib/Viewer.jsx';
 import { Expand } from '../lib/icons.jsx';
 import { withTransition } from '../lib/viewTransition.js';
 
@@ -17,6 +18,15 @@ export default function Work({ copy, language, event, go }) {
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
   useArrowKeys(!open, (by) => setAt(wrap(at, by, event.pictures.length)));
+  // The neighbours' posters are fetched while this page is being read, so Next shows its picture at once.
+  useEffect(() => {
+    const wait = setTimeout(() => [1, -1].forEach((by) => {
+      const { art } = events[wrap(events.indexOf(event), by, events.length)];
+      preload({ src: art.thumb });
+      preload(art);
+    }), 250);
+    return () => clearTimeout(wait);
+  }, [event]);
   const [lead, part, shots] = event.text[language];
   const captions = [copy.poster, ...shots];
   const facts = [
@@ -40,7 +50,7 @@ export default function Work({ copy, language, event, go }) {
     </ul>
     <figure className="work-art">
       <button type="button" className="frame" aria-label={`${copy.zoom}: ${captions[at]}`} onClick={() => withTransition(() => setOpen(true))} style={open ? undefined : { viewTransitionName: 'poster' }}>
-        {event.pictures.map(({ src, set, width, height }, i) => <Picture key={src} className={i === at ? 'shown' : ''} src={src} set={set} alt={i === at ? captions[i] : ''} width={width} height={height} />)}
+        {event.pictures.map(({ src, set, thumb, width, height }, i) => <Picture key={src} fetchpriority={i === 0 ? 'high' : 'low'} style={{ '--low': `url(${thumb})` }} className={i === at ? 'shown' : ''} src={src} set={set} alt={i === at ? captions[i] : ''} width={width} height={height} />)}
         <Expand />
       </button>
       <figcaption aria-live="polite">{captions[at]}{at > 0 && <span>{copy.note}</span>}</figcaption>

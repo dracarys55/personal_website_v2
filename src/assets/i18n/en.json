@@ -18,6 +18,8 @@
     "stripLabel": "Events by launch date",
     "play": "Play it",
     "credit": "Artwork: Lang LIVE",
+    "ready": "Ready",
+    "readyCount": "{n} events",
     "playable": "playable demo",
     "open": "See the work",
     "earlier": "Earlier events",

@@ -6,6 +6,15 @@ const slot = 'min(67vh, 100vw)';
 // The page and the viewer ask for the same file, so opening a picture never waits for a download.
 export const Picture = ({ src, set, ...rest }) => <img src={src} srcSet={set} sizes={set && slot} {...rest} />;
 
+const fetched = new Set();
+export const preload = ({ src, set }) => {
+  if (fetched.has(src)) return;
+  fetched.add(src);
+  const next = new Image();
+  if (set) { next.sizes = slot; next.srcset = set; }
+  next.src = src;
+};
+
 export function useArrowKeys(active, step) {
   const latest = useRef(step);
   latest.current = step;
@@ -40,7 +49,7 @@ export default function Viewer({ copy, pictures, at, setAt, onClose, name }) {
   }, []);
 
   useEffect(() => {
-    pictures.forEach(({ src, set }) => { const next = new Image(); if (set) { next.sizes = slot; next.srcset = set; } next.src = src; });
+    pictures.forEach(preload);
   }, []);
 
   const onTouchStart = ({ touches }) => { touch.current = touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null; };

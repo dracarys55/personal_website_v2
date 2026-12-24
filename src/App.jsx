@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Redirect, Route, Switch, useHistory, useLocation }
 import english from './assets/i18n/en.json';
 import chinese from './assets/i18n/zh-TW.json';
 import { events, featured } from './data/events.js';
+import { close, opening } from './lib/opening.js';
 import { wearSkin } from './lib/skin.js';
 import { withTransition } from './lib/viewTransition.js';
 import Home from './pages/Home.jsx';
@@ -26,6 +27,7 @@ function Site() {
 
   useLayoutEffect(() => { if (page) setActive(page); }, [page]);
   useLayoutEffect(() => { wearSkin(page || active); }, [page, active]);
+  useLayoutEffect(() => { if (pathname !== '/' && opening()) close(); }, []); // Only the home page plays the opening to the end.
   const main = useRef(null);
   const from = useRef(pathname);
   useLayoutEffect(() => {

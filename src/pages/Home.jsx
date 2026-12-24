@@ -3,19 +3,25 @@ import { Link } from 'react-router-dom';
 import { events } from '../data/events.js';
 import FitTitle from '../lib/FitTitle.jsx';
 import { Arrow, Back, Playable } from '../lib/icons.jsx';
+import { land, opening } from '../lib/opening.js';
+import { preload } from '../lib/Viewer.jsx';
 
 const day = (date, language) => new Intl.DateTimeFormat(language, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date));
 const month = (date, language, year) => new Intl.DateTimeFormat(language, { month: 'short', year: year ? 'numeric' : undefined, timeZone: 'UTC' }).format(new Date(date));
 
-const MOST = 7; // Posters on screen at once, however many events there are.
+const MOST = 13; // Posters on screen at once, however many events there are.
 const LEAST = 3;
-const ROOM = 104; // Width a waiting poster needs, gap included, before another one may join.
+const ROOM = 76; // Width a waiting poster needs, gap included, before another one may join.
 const isNarrow = () => window.matchMedia('(max-width: 899px)').matches;
+// Set on the element, not in state: a poster arriving should not re-render the strip.
+const show = (from) => { const img = from?.currentTarget || from; if (img?.complete && img.naturalWidth) img.classList.remove('waiting'); };
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 export default function Home({ copy, language, active, setActive, go }) {
   const strip = useRef(null);
   const swiping = useRef(0);
+  const wanted = useRef(new Set());
+  const [opened, setOpened] = useState(!opening());
   const at = events.indexOf(active);
   const [size, setSize] = useState(MOST);
   const last = events.length - size;
@@ -64,6 +70,22 @@ export default function Home({ copy, language, active, setActive, go }) {
     return () => { el.removeEventListener('scroll', onScroll); narrow.removeEventListener('change', settle); cancelAnimationFrame(swiping.current); };
   }, []);
 
+  // The first screen's posters download alone; the rest follow once those are on screen.
+  useEffect(() => {
+    if (opened) return;
+    const items = [...strip.current.children];
+    land(items.slice(at - 6, at + 7), items.filter((item) => item.querySelector('img[src]')), [copy.ready, copy.readyCount.replace('{n}', events.length)]).then(() => setOpened(true));
+  }, []);
+  const reach = opened ? (isNarrow() ? 6 : 20) : 0;
+  events.forEach((event, i) => { if ((i >= start && i < start + size) || Math.abs(i - at) <= reach) wanted.current.add(i); });
+
+  // Resting on an event fetches its full-size poster, so its page opens with the picture ready.
+  useEffect(() => {
+    if (!opened) return undefined;
+    const wait = setTimeout(() => preload(active.art), 180);
+    return () => clearTimeout(wait);
+  }, [active, opened]);
+
   const step = (event) => {
     const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!move) return;
@@ -94,10 +116,10 @@ export default function Home({ copy, language, active, setActive, go }) {
         const seen = i >= start && i < start + size;
         const newYear = !i || events[i - 1].date.slice(0, 4) !== event.date.slice(0, 4);
         const first = i === start || !i || events[i - 1].date.slice(0, 7) !== event.date.slice(0, 7);
-        return <li key={event.id} className={`${on ? 'on' : ''}${seen ? '' : ' away'}`} style={{ '--art': `url(${event.poster})` }}>
+        return <li key={event.id} className={`${on ? 'on' : ''}${seen ? '' : ' away'}`} style={{ '--tint': on && !opened ? event.ink : event.ground, '--turn-in': `${Math.abs(i - at) * 35}ms`, '--art': on || (opened && wanted.current.has(i)) ? `url(${event.art.thumb})` : undefined }}>
           <Link className="spine" to={event.path} onClick={go(event.path)} aria-label={event.playable ? `${event.name[language]}, ${copy.playable}` : event.name[language]} tabIndex={on ? 0 : -1}
             onFocus={() => select(i)} onPointerEnter={(e) => e.pointerType === 'mouse' && seen && setActive(event)}>
-            <img src={event.poster} alt="" width="640" height="960" draggable="false" style={on ? { viewTransitionName: 'poster' } : undefined} />
+            <img src={wanted.current.has(i) ? event.poster : undefined} className="waiting" ref={show} onLoad={show} alt="" width="640" height="960" draggable="false" style={on ? { viewTransitionName: 'poster' } : undefined} />
           </Link>
           <span className="tick" aria-hidden="true">{event.playable ? <Playable /> : first && month(event.date, language, newYear || i === start)}</span>
         </li>;
