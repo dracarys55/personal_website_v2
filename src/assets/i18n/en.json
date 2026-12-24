@@ -19,7 +19,9 @@
     "play": "Play it",
     "credit": "Artwork: Lang LIVE",
     "playable": "playable demo",
-    "open": "See the work"
+    "open": "See the work",
+    "earlier": "Earlier events",
+    "later": "Later events"
   },
   "about": {
     "intro": "Frontend engineer with around five years of professional experience, combining hands-on development with React team leadership. Based in Taiwan and comfortable interviewing, discussing technical decisions and collaborating in English.",
