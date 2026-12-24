@@ -1,6 +1,6 @@
 # Jack Liu - Frontend Portfolio
 
-Bilingual (English / Traditional Chinese) portfolio of 27 shipped live-streaming
+Bilingual (English / Traditional Chinese) portfolio of shipped live-streaming
 events: one playable demo, a page with screenshots for every other event,
 experience, and a downloadable English resume.
 Built with React, React Router and Vite. Original portfolio based on

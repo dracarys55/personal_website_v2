@@ -14,7 +14,7 @@
     "resume": "Résumé"
   },
   "home": {
-    "intro": "Senior frontend engineer. I build games and campaigns for live streaming at Lang LIVE. Here are 27 I worked on.",
+    "intro": "Senior frontend engineer. I build games and campaigns for live streaming at Lang LIVE. Here are {n} I worked on.",
     "stripLabel": "Events by launch date",
     "play": "Play it",
     "credit": "Artwork: Lang LIVE",

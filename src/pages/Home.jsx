@@ -85,7 +85,7 @@ export default function Home({ copy, language, active, setActive, go }) {
   };
 
   return <div className="home">
-    <h1 className="intro">{copy.intro}</h1>
+    <h1 className="intro">{copy.intro.replace('{n}', events.length)}</h1>
     <FitTitle className="home-title" text={active.name[language]} lang={language} />
     {button(-1, copy.earlier, <Back />)}
     <ol className="strip" ref={strip} onKeyDown={step} aria-label={copy.stripLabel} style={{ '--show': size, '--start': start }}>
