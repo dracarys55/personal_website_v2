@@ -27,6 +27,7 @@ export const list = [
   ['2611-movie', '2026-11-08', 'Movie Valentine', '電影情人節', '#5a170f', '#ffb36b', 'Box-office ranking and on-set rewards', '人氣票房榜、戀愛影廳、片場獎勵所'],
   ['2611-quarter', '2026-11-19', 'Quarter Finals', '季度大賞', '#a5163c', '#ffdbe2', 'Multi-stage quarterly contest', '新星大選、巔峰大選、總決賽'],
   ['2612-fairy-tale', '2026-12-08', 'Fairy Tale Valentine', '童話情人節', '#2f2f68', '#ffd9a0', 'Glass-slipper ranking and shared treasure', '玻璃鞋榜、財寶瓜分、公主倒數計時'],
+  ['2612-gravity', '2026-12-15', 'Gravity of Hearts', '心引力的定律', '#3e3477', '#ebd8ec', 'Sealed invitations, group ranking, medal gifting', '舞會邀請函、心動磁場榜、午夜限定舞曲'],
   ['2612-xmas', '2026-12-18', 'Jingle All Day', '聖誕響叮噹', '#0d4a36', '#ffe08a', 'Gift draw, wreath DIY and round ranking', '驚喜抽獎、DIY 花圈、聖誕回合榜'],
 ];
 
