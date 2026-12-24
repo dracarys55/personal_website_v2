@@ -1,7 +1,8 @@
 # Jack Liu - Frontend Portfolio
 
-Bilingual (English / Traditional Chinese) portfolio with selected projects,
-experience, a downloadable English resume, theme preferences and contact links.
+Bilingual (English / Traditional Chinese) portfolio of 27 shipped live-streaming
+events: one playable demo, a page with screenshots for every other event,
+experience, and a downloadable English resume.
 Built with React, React Router and Vite. Original portfolio based on
 [ubaimutl's react-portfolio](https://github.com/ubaimutl/react-portfolio);
 the original license is retained.
@@ -18,8 +19,11 @@ npm run preview
 ```
 
 The production output is `build/`. No private keys or email-service credentials
-are needed. The contact form opens a draft in the visitor's configured email
-application; it does not send mail from the website.
+are needed. Contact is a plain email link.
+
+`npm start` and `npm run build` first cut the Chinese title font down to the
+characters the copy uses (`scripts/subset-font.mjs`). Font licences are in
+`public/licenses/`.
 
 ## GitHub Pages
 
@@ -80,8 +84,13 @@ rendering or server rewrite on GitHub Pages.
 ## Content maintenance
 
 - `src/assets/i18n/en.json` and `zh-TW.json`: matching bilingual copy.
-- `src/Portfolio.jsx`: navigation, verified source links and page components.
-- `src/portfolio.css`: layout, responsive styles and themes.
+- `src/App.jsx`, `src/pages/`: routes, navigation and pages.
+- `src/data/eventList.js`: one entry per shipped event: date, names, colours and note.
+- `src/data/work.js`: what each event page says, in both languages, with one caption per screenshot.
+- `src/assets/shots/<id>-<n>.webp`, `thumbs/` and `large/` (Retina and full screen): event screenshots, taken with sample names and avatars only.
+- `src/lib/Viewer.jsx`: the full-screen picture viewer shared by every event page.
+- `src/demo/`: the playable Dragon & Tiger round.
+- `src/site.css`: layout, responsive styles and event colours.
 - `public/Jack-Liu-Resume.pdf`: English resume download.
 - `docs/resume.md`: editable resume copy.
 

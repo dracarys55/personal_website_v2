@@ -1,0 +1,32 @@
+// One entry per shipped event: id, start date, names, ground and ink colours, one-line notes. Plain data, so build scripts can read it too.
+export const list = [
+  ['2503-lang-poker', '2025-03-07', 'Lang Poker Queen', 'LANG POKER QUEEN', '#0a4a99', '#e4f3ff', 'Live poker tournament campaign', '撲克直播挑戰賽'],
+  ['2601-cheer', '2026-02-06', 'Cheer Battle', '台韓啦啦隊 Battle', '#ffc62e', '#123c4a', 'Pitching grid, poster maker and ranking', '神準九宮格、應援海報製造所、應援榜'],
+  ['2603-star-train', '2026-03-01', 'Star Train', '星浪列車', '#1a2a6c', '#c3d6ff', 'Station contest across six tabs', '城市星軌、站點爭奪賽、巔峰戰等六個分頁'],
+  ['2603-white', '2026-03-08', 'White Valentine', '白色情人節', '#d9cdec', '#46307a', 'Rose gifting and a couples ranking', '以玫瑰為信、命定玫瑰、幸福排行榜'],
+  ['2603-happy', '2026-03-15', 'Happiness Plan', '幸福養成計劃', '#b9aee0', '#2c1d4d', 'Daily missions and a nurturing game', '快樂很簡單、幸福養成、天天開心'],
+  ['2604-meteor', '2026-04-15', 'Meteor Shower', '戀愛流星雨', '#0d1747', '#ffcfc4', 'Wish jar, observatory and couple tasks', '流星許願瓶、星辰觀測站、星軌定情'],
+  ['2604-ocean', '2026-04-30', 'Ocean Lovers', '海洋灣戀人', '#6cc4e8', '#063450', 'Interactive gift campaign', '海岸潮汐互動禮物'],
+  ['2605-calendar', '2026-05-01', 'Ten-Year Calendar', '十週年日曆', '#c2eefc', '#8f2d10', 'Hosts compete to own a calendar date', '良辰吉日、日期爭奪戰、終極搶翻日期'],
+  ['2605-love-you', '2026-05-15', 'Love You 2026', '浪我愛你', '#c8a9cd', '#3a1a42', 'Confessions, dinner dates and a finale board', '全員告白、燭光晚餐、浪愛引爆榜'],
+  ['2605-diamond', '2026-05-21', 'Diamond Vow', '為愛恆久如鑽', '#2b2a86', '#dcd4ff', 'Interactive gift campaign', '鑽石之約互動禮物'],
+  ['2605-halloween', '2026-05-29', 'Halloween Feast', '萬聖驚魂宴', '#1d1120', '#efc3ae', 'Seat contest, treasure hunt and pumpkin wheel', '席位爭奪賽、墓碑尋寶、南瓜轉驚喜'],
+  ['2605-dragon-tiger', '2026-05-30', 'Dragon & Tiger', '龍虎試煉場', '#4a1266', '#ffb45e', 'A live card game, playable here', '直播間翻牌遊戲，這裡可以直接玩'],
+  ['2606-donut', '2026-06-06', 'Donut Crush', '甜甜圈住你', '#ffc9c4', '#8f1d2a', 'Interactive gift campaign', '甜進你心互動禮物'],
+  ['2606-animal', '2026-07-03', 'Animal Party', '動物樂派對', '#17633a', '#ffdf4a', 'Themed gifting campaign', '動物主題送禮活動'],
+  ['2607-deer', '2026-07-21', 'Racing Hearts', '小鹿亂撞', '#ff9fbb', '#5a1030', 'Interactive gift campaign', '小鹿亂撞互動禮物'],
+  ['2607-iceland', '2026-07-26', 'Iceland Aurora', '冰島極光之旅', '#232e8f', '#8df0e0', 'Travel-themed campaign', '夢幻國度旅行主題活動'],
+  ['2608-qixi', '2026-08-12', 'Magpie Bridge', '星橋花約', '#1a6876', '#fff0e8', 'Lock puzzle and couple missions, six tabs', '同心機關鎖、今宵定良緣等六個分頁'],
+  ['2608-poker', '2026-08-20', 'Poker Royale', '王牌爭霸', '#7d1010', '#ffd37a', 'Card draws and an online poker contest', '翻牌神手、決勝五張牌、線上撲克賽'],
+  ['2608-explorer', '2026-08-25', 'Island Explorer', '環遊探險家', '#ffd24a', '#0a4a73', 'Travel wheel and host ranking', '環遊轉盤、海島旅人榜'],
+  ['2609-cat', '2026-09-03', 'Meow Café', '喵喵咖啡館', '#f6c9a4', '#5b2c14', 'Shift roster and star manager ranking', '人氣喵喵、值班表、明星喵店長'],
+  ['2609-moon', '2026-09-17', 'Moon Lanterns', '中秋華燈宴', '#12372e', '#f0d595', 'Barbecue game and reunion ranking', '炭火飄香、一串入秋、團圓排行榜'],
+  ['2609-magic', '2026-09-26', 'Magic Treasure', '魔幻尋寶記', '#5f3f86', '#ffdfc2', 'Interactive gift campaign', '尋寶主題互動禮物'],
+  ['2610-anniversary', '2026-10-10', 'Ten Years Live', '我們十週年啦', '#12356b', '#f3d9b1', 'Gift box and birthday bingo, six tabs', '歡慶禮物箱、賓果慶週年等六個分頁'],
+  ['2610-halloween', '2026-10-25', 'Witches Assemble', '萬聖召集', '#2a062d', '#ffb23e', 'Trial tower, cauldron and throne', '女巫試煉塔、大釜、寶座'],
+  ['2611-movie', '2026-11-08', 'Movie Valentine', '電影情人節', '#5a170f', '#ffb36b', 'Box-office ranking and on-set rewards', '人氣票房榜、戀愛影廳、片場獎勵所'],
+  ['2611-quarter', '2026-11-19', 'Quarter Finals', '季度大賞', '#a5163c', '#ffdbe2', 'Multi-stage quarterly contest', '新星大選、巔峰大選、總決賽'],
+  ['2612-xmas', '2026-12-18', 'Jingle All Day', '聖誕響叮噹', '#0d4a36', '#ffe08a', 'Gift draw, wreath DIY and round ranking', '驚喜抽獎、DIY 花圈、聖誕回合榜'],
+];
+
+export const slug = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

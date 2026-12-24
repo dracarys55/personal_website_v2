@@ -1,24 +1,31 @@
 {
-  "nav": {
-    "home": "Home",
-    "projects": "Selected work",
-    "about": "Experience",
-    "contact": "Contact"
+  "meta": {
+    "title": "Jack Liu | Senior Frontend Engineer"
   },
-  "hero": {
-    "eyebrow": "TAIWAN · REMOTE",
-    "intro": "Hi, I’m Jack Liu.",
-    "title": "Senior Frontend Engineer.",
-    "description": "I build responsive web products with React, Next.js and TypeScript. My experience spans frontend performance, team leadership, Web3 interfaces and real-time applications.",
-    "availability": "Open to remote contracts, part-time opportunities and the right full-time role.",
-    "work": "Explore my work",
-    "resume": "Download résumé",
-    "contact": "Let’s talk",
-    "portrait": "Portrait of Jack Liu"
+  "skip": "Skip to content",
+  "language": {
+    "short": "中文",
+    "label": "切換為中文"
+  },
+  "nav": {
+    "label": "Main",
+    "work": "Work",
+    "about": "About",
+    "resume": "Résumé"
+  },
+  "home": {
+    "intro": "Senior frontend engineer. I build games and campaigns for live streaming at Lang LIVE. Here are 27 I worked on.",
+    "stripLabel": "Events by launch date",
+    "play": "Play it",
+    "credit": "Artwork: Lang LIVE",
+    "playable": "playable demo",
+    "open": "See the work"
   },
   "about": {
-    "title": "Experience & approach",
     "intro": "Frontend engineer with around five years of professional experience, combining hands-on development with React team leadership. Based in Taiwan and comfortable interviewing, discussing technical decisions and collaborating in English.",
+    "availability": "Open to remote contracts, part-time work and the right full-time role. Meetings can run until midnight Taiwan time (UTC+8).",
+    "portrait": "Portrait of Jack Liu",
+    "timeline": "Professional experience",
     "capabilities": "What I bring",
     "capabilityItems": [
       "React, Next.js, TypeScript, JavaScript and Tailwind CSS",
@@ -27,8 +34,6 @@
       "GitHub Actions, Jenkins and collaborative delivery",
       "English technical communication; TOEIC 910 (2021)"
     ],
-    "timeline": "Professional experience",
-    "education": "Education & languages",
     "educationText": "B.A. in Applied English · I-Shou University · 2015–2019. Previous experience as an English tutor. Professional English and Mandarin communication.",
     "resume": "Download English résumé"
   },
@@ -37,7 +42,7 @@
       "company": "Lang LIVE",
       "title": "Senior Frontend Developer",
       "date": "Sep 2024 – Present",
-      "summary": "Frontend engineering for a live-streaming product."
+      "summary": "Games and campaigns for a live-streaming product, from card games to multi-week seasonal events."
     },
     {
       "company": "Heyou Technology (禾宥科技)",
@@ -53,13 +58,8 @@
     }
   ],
   "projects": {
-    "title": "Selected work",
-    "intro": "A selection of product interfaces and independent projects. Screenshots document past work; internal systems are presented as visual case studies.",
-    "preview": "View screenshot",
+    "title": "Before live events",
     "source": "View source",
-    "professional": "Product work",
-    "independent": "Independent project",
-    "role": "My contribution",
     "items": [
       {
         "title": "Rise of Elves",
@@ -113,24 +113,22 @@
       }
     ]
   },
-  "contact": {
-    "title": "Let’s build something useful.",
-    "description": "I’m based in Taiwan (UTC+8), open to overseas contracts, and available to start immediately. Meetings can run until midnight Taiwan time. Weekly availability and project scope can be discussed.",
-    "email": "Email me",
-    "linkedin": "Connect on LinkedIn",
-    "formTitle": "Start a conversation",
-    "name": "Your name",
-    "emailLabel": "Your email",
-    "message": "Tell me about the role or project",
-    "send": "Open email draft",
-    "hint": "This opens a draft in your email app. You can review it before sending.",
-    "subject": "Remote frontend opportunity",
-    "location": "Taiwan · UTC+8",
-    "hours": "Meetings until 00:00 Taiwan time"
-  },
-  "footer": "Jack Liu · Senior Frontend Engineer",
-  "themeDark": "Switch to light theme",
-  "themeLight": "Switch to dark theme",
-  "language": "切換為繁體中文",
-  "skip": "Skip to content"
+  "work": {
+    "all": "All work",
+    "next": "Next",
+    "ran": "Ran",
+    "part": "My part",
+    "team": "Team",
+    "solo": "Mostly me on the front end",
+    "many": "{n} front-end engineers",
+    "art": "Artwork",
+    "artBy": "Lang LIVE",
+    "note": "Screens rebuilt with sample data.",
+    "pictures": "Pictures",
+    "poster": "Event poster",
+    "zoom": "Enlarge",
+    "close": "Close",
+    "before": "Previous picture",
+    "after": "Next picture"
+  }
 }

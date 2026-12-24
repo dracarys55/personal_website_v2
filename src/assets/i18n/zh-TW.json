@@ -1,24 +1,31 @@
 {
-  "nav": {
-    "home": "首頁",
-    "projects": "精選作品",
-    "about": "工作經歷",
-    "contact": "聯絡我"
+  "meta": {
+    "title": "Jack Liu | 資深前端工程師"
   },
-  "hero": {
-    "eyebrow": "台灣 · 遠端合作",
-    "intro": "你好，我是 Jack Liu。",
-    "title": "資深前端工程師。",
-    "description": "使用 React、Next.js 與 TypeScript 開發網頁產品，擅長前端效能優化、團隊協作，以及 Web3 與即時互動介面。",
-    "availability": "開放遠端兼職、海外合約，以及合適的全職機會。",
-    "work": "瀏覽我的作品",
-    "resume": "下載英文履歷",
-    "contact": "聊聊合作機會",
-    "portrait": "Jack Liu 個人照片"
+  "skip": "跳至主要內容",
+  "language": {
+    "short": "EN",
+    "label": "Switch to English"
+  },
+  "nav": {
+    "label": "主要導覽",
+    "work": "作品",
+    "about": "關於我",
+    "resume": "英文履歷"
+  },
+  "home": {
+    "intro": "資深前端工程師，在浪 LIVE 開發直播活動與互動遊戲。這裡是我參與過的 27 檔。",
+    "stripLabel": "依上線日期排列的活動",
+    "play": "玩一局",
+    "credit": "美術：浪 LIVE",
+    "playable": "可以試玩",
+    "open": "看作品"
   },
   "about": {
-    "title": "工作經歷與專業能力",
     "intro": "約五年前端開發經驗，兼具產品實作與 React 團隊帶領經驗。目前居住台灣，可以全英文面試、討論技術決策並與海外團隊合作。",
+    "availability": "開放遠端合約、兼職，以及合適的全職機會。會議最晚可到台灣時間午夜十二點（UTC+8）。",
+    "portrait": "Jack Liu 個人照片",
+    "timeline": "專業經歷",
     "capabilities": "我能提供的能力",
     "capabilityItems": [
       "React、Next.js、TypeScript、JavaScript 與 Tailwind CSS",
@@ -27,8 +34,6 @@
       "GitHub Actions、Jenkins 與團隊協作流程",
       "英文技術溝通；TOEIC 910（2021 年）"
     ],
-    "timeline": "專業經歷",
-    "education": "學歷與語言",
     "educationText": "義守大學應用英語學系學士，2015–2019。曾擔任英語家教，可使用中文與英文進行專業溝通。",
     "resume": "下載英文履歷"
   },
@@ -37,7 +42,7 @@
       "company": "Lang LIVE 浪直播",
       "title": "資深前端工程師",
       "date": "2024.09 – 至今",
-      "summary": "參與直播產品的前端開發。"
+      "summary": "開發直播活動頁與互動遊戲，從翻牌遊戲到為期數週的節慶活動。"
     },
     {
       "company": "禾宥科技",
@@ -53,13 +58,8 @@
     }
   ],
   "projects": {
-    "title": "精選作品",
-    "intro": "產品介面與個人專案節選。截圖呈現過往專案成果；內部系統以畫面案例展示。",
-    "preview": "檢視專案截圖",
+    "title": "直播活動之前",
     "source": "檢視原始碼",
-    "professional": "產品專案",
-    "independent": "個人專案",
-    "role": "我的貢獻",
     "items": [
       {
         "title": "Rise of Elves",
@@ -113,24 +113,22 @@
       }
     ]
   },
-  "contact": {
-    "title": "一起做出實用的產品。",
-    "description": "目前居住台灣（UTC+8），可接受海外合約並可立即開始合作。會議最晚可配合到台灣時間午夜十二點，每週可投入時數及專案範圍可進一步討論。",
-    "email": "寄信聯絡我",
-    "linkedin": "透過 LinkedIn 聯絡",
-    "formTitle": "聊聊職缺或專案",
-    "name": "你的姓名",
-    "emailLabel": "你的 Email",
-    "message": "請描述職缺或合作需求",
-    "send": "開啟電子郵件草稿",
-    "hint": "將在你的郵件程式中開啟草稿，確認後再自行寄出。",
-    "subject": "遠端前端合作機會",
-    "location": "台灣 · UTC+8",
-    "hours": "會議最晚可配合至台灣時間 00:00"
-  },
-  "footer": "Jack Liu · 資深前端工程師",
-  "themeDark": "切換為淺色主題",
-  "themeLight": "切換為深色主題",
-  "language": "Switch to English",
-  "skip": "跳至主要內容"
+  "work": {
+    "all": "所有作品",
+    "next": "下一檔",
+    "ran": "活動期間",
+    "part": "我負責",
+    "team": "團隊",
+    "solo": "前端主要由我開發",
+    "many": "{n} 位前端合作",
+    "art": "美術",
+    "artBy": "浪 LIVE",
+    "note": "畫面以示範資料重現。",
+    "pictures": "畫面",
+    "poster": "活動主視覺",
+    "zoom": "放大",
+    "close": "關閉",
+    "before": "上一張",
+    "after": "下一張"
+  }
 }
